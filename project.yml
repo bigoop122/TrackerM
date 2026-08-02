@@ -1,0 +1,28 @@
+name: TrackerM
+options:
+  bundleIdPrefix: com.trackerm
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+targets:
+  TrackerM:
+    type: application
+    platform: iOS
+    sources:
+      - path: Models
+      - path: Views
+      - path: Managers
+      - path: TrackerMApp.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.trackerm.app
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: Info.plist
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGNING_ALLOWED: "NO"
+        DEVELOPMENT_TEAM: ""
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: "NO"

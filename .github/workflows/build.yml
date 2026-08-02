@@ -1,0 +1,47 @@
+name: Build TrackerM IPA
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.app || sudo xcode-select -s /Applications/Xcode.app
+      
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      
+      - name: Generate Xcode Project
+        run: xcodegen generate
+      
+      - name: Build
+        run: |
+          xcodebuild -project TrackerM.xcodeproj \
+            -scheme TrackerM \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/TrackerM.xcarchive \
+            archive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+      
+      - name: Create IPA
+        run: |
+          mkdir -p build/Payload
+          cp -r build/TrackerM.xcarchive/Products/Applications/TrackerM.app build/Payload/
+          cd build
+          zip -r TrackerM.ipa Payload
+      
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: TrackerM-IPA
+          path: build/TrackerM.ipa
